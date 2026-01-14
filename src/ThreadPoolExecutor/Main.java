@@ -8,10 +8,10 @@ public class Main {
 //        ThreadPoolExecutor  threadPoolExecutor =  new ThreadPoolExecutor(2,4,10, TimeUnit.MINUTES,
 //                new ArrayBlockingQueue<>(2), new CustomThreadFactory(), new ThreadPoolExecutor.DiscardPolicy());
 
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2,4,10, TimeUnit.MINUTES,
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2,4,1, TimeUnit.MINUTES,
                 new ArrayBlockingQueue<>(2), new CustomThreadFactory(), new CustomRejectHandler());
 
-        for( int i=0;i<=4;i++){
+        for( int i=0;i<=13;i++){
             threadPoolExecutor.submit(() ->{
                 try {
                     Thread.sleep(5000);
@@ -22,6 +22,8 @@ public class Main {
             });
         }
 
+        threadPoolExecutor.shutdown();
+
     }
 }
 
@@ -31,7 +33,7 @@ class CustomThreadFactory implements ThreadFactory {
         Thread th = new Thread(runnable);
         th.setPriority(Thread.NORM_PRIORITY);
         th.setDaemon(false);
-        th.setName("CustomThreadFactory-Thread");
+
         return th;
     }
 }
