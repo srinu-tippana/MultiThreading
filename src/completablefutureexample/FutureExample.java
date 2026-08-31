@@ -39,7 +39,18 @@ public class FutureExample {
         } catch (InterruptedException | ExecutionException e) {
             e.printStackTrace();
         }
+        List<Integer> output2 = new ArrayList<>();
+        Future<List<Integer>> futureObj = threadPoolExecutor.submit( () ->{
+            output2.add(200);
+            return output2;
+        });
+        try{
+            List<Integer> result = futureObj.get();
+            System.out.println("the result"+result);
 
-
+        } catch (InterruptedException | ExecutionException e) {
+            e.printStackTrace();
+        }
+        // this will be comsidered as callable as we are returning here
     }
 }
